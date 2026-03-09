@@ -1,4 +1,4 @@
-package com.example.ca2_mobile // Ensure this matches your project name
+package com.example.ca2_mobile
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
