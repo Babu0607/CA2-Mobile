@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// --- TASK 2: LOGIC CLASS ---
 class HostelReview(val loc: Float, val vfm: Float, val staff: Float) {
     fun calculateScore(): Float {
         // Location 40% (0.4), Value 30% (0.3), Staff 30% (0.3)
@@ -30,7 +29,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// --- TASK 1: THE FORM ---
+//form
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SimpleReviewForm() {
@@ -50,7 +49,7 @@ fun SimpleReviewForm() {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF2E5A74)) // Dark blue background
+            .background(Color(0xFF2E5A74))
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -59,7 +58,7 @@ fun SimpleReviewForm() {
             Spacer(Modifier.height(20.dp))
         }
 
-        // Email Field
+        //email field
         item {
             TextField(
                 value = email,
@@ -69,7 +68,7 @@ fun SimpleReviewForm() {
             )
         }
 
-        // No of Days Stayed (Dropdown)
+        //days of stay
         item {
             ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
                 OutlinedTextField(
@@ -90,7 +89,7 @@ fun SimpleReviewForm() {
             }
         }
 
-        // --- Rating Sections with points on top ---
+        //rate of hostel
         item { RatingSection("Location", locRating) { locRating = it } }
         item { RatingSection("Value for Money", vfmRating) { vfmRating = it } }
         item { RatingSection("Staff", staffRating) { staffRating = it } }
@@ -103,7 +102,6 @@ fun SimpleReviewForm() {
                         val review = HostelReview(locRating, vfmRating, staffRating)
                         scoreDisplay = "Final Score: ${"%.1f".format(review.calculateScore())}"
 
-                        // Reset fields but keep score
                         email = ""
                         selectedDays = "1"
                         locRating = 5f
@@ -118,7 +116,7 @@ fun SimpleReviewForm() {
             ) { Text("Send Review", color = Color.White) }
         }
 
-        // Result Score Card
+        //result
         if (scoreDisplay.isNotEmpty()) {
             item {
                 Card(modifier = Modifier.padding(top = 20.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
@@ -129,7 +127,6 @@ fun SimpleReviewForm() {
     }
 }
 
-// --- REUSABLE COMPOSABLE: Slider with Point Label on Top ---
 @Composable
 fun RatingSection(label: String, value: Float, onValueChange: (Float) -> Unit) {
     Column(modifier = Modifier.padding(top = 15.dp)) {
